@@ -1,0 +1,64 @@
+ Game Summary
+Village Growth Simulator is a GUI-based simulation game rendered in a zoomable and scrollable grid. The game starts with a single village tile at the center of a 1000x1000 grid. Players click the central tile to increase its population. When a tile's population exceeds 10, it expands into adjacent tiles, growing the village outward.
+
+🧮 Game World
+Grid:
+Size: 1000 x 1000
+
+Virtual canvas, only rendering the viewport (e.g., 20x20 at a time)
+
+Coordinate origin at (0, 0) in center
+
+Tiles:
+Each tile contains:
+
+python
+Copy
+Edit
+class Tile:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+        self.is_village = False
+        self.population = 0
+Village Growth Rule:
+Clicking a tile adds +1 to population
+
+When a tile's population > 10:
+
+Keeps 10
+
+Overflow goes to adjacent squares (priority: up, right, down, left)
+
+New tiles become part of the village and accept overflow (max 10)
+
+Cascading growth occurs if new tile overflows
+
+🧭 User Interface Design
+Canvas:
+A scrollable and zoomable area representing a portion of the 1000x1000 world
+
+Each tile is rendered as a colored square:
+
+Empty tile: light gray
+
+Village tile: color intensity or numbers show population
+
+Optional grid lines
+
+Controls:
+Left Click on a tile: Increase population by 1
+
+Arrow Keys / WASD: Scroll viewport
+
+Mouse Scroll or +/- Keys: Zoom in/out
+
+Minimap (optional): Small overview of world location
+
+HUD / Info:
+Display current tile coordinates, population
+
+Buttons for zoom control
+
+Population statistics (total villagers, village size)
+
